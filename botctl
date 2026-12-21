@@ -68,7 +68,9 @@ def cmd_run(args):
     cfg = load_cfg(args)
     from harness.series import run_series
     summaries = run_series(cfg, fresh=args.fresh)
-    solved = sum(1 for s in summaries if s["solved"])
+    # duo summaries carry solved_all, solo ones solved
+    solved = sum(1 for s in summaries
+                 if s.get("solved", s.get("solved_all")))
     print(f"\nseries {cfg['series']['name']}: "
           f"{solved}/{len(summaries)} solved")
     return 0
